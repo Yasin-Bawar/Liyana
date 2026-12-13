@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" role="img" aria-label="Liyana">
+<defs><linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#62ceff"/><stop offset=".52" stop-color="#187af1"/><stop offset="1" stop-color="#13399f"/></linearGradient></defs>
+<path fill="url(#blue)" d="M56 5 24 48Q20 54 28 54H94L74 69H17Q-1 69 10 54L39 15Z"/>
+<path fill="#183c85" d="M24 48Q20 54 28 54H94L74 69H44Z"/>
+<path fill="#228cf5" d="M36 47 53 24 105 13 61 34 52 47Z"/>
+<g fill="#101d32">
+<path d="M124 23H132V50H160V57H124ZM174 23H182V57H174ZM195 23H205L218 38 231 23H241L222 45V57H214V45Z"/>
+<path id="a" d="M237 57 257 23H265L285 57H276L261 31 246 57ZM256 50 260 44H272L276 50Z"/>
+<path d="M297 57V23H305L331 47V23H339V57H331L305 33V57Z"/>
+<use href="#a" x="111"/>
+</g></svg>
