@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liyana | Book a Test Drive</title>
+    <link rel="icon" href="/Liyana-Badge.svg" type="image/svg+xml" />
+    <script type="module" src="/src/test-drive.js"></script>
+  </head>
+  <body>
+    <main class="drive">
+      <div class="wrap drive-inner">
+        <form class="drive-form" novalidate>
+          <h1>Book a Test Drive</h1>
+          <label class="field"><span>Model</span><select name="model" required></select></label>
+          <label class="field"><span>Name</span><input name="name" autocomplete="name" placeholder="Enter your name" required></label>
+          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number" required></label>
+          <label class="field" id="city-field"><span>City</span></label>
+          <label class="agree"><input type="checkbox" name="agree" required> I agree that Liyana may use these details to contact me about this test drive.</label>
+          <p class="form-msg" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit">Book Now</button>
+        </form>
+        <div class="drive-car">
+          <img alt="" width="960" height="480">
+          <p class="drive-name"></p>
+          <p class="drive-price"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" aria-label="Liyana">
+<defs>
+<linearGradient id="silver" x1="0" y1=".2" x2=".94" y2=".65"><stop stop-color="#9296a0"/><stop offset=".23" stop-color="#fafafa"/><stop offset=".42" stop-color="#a4a7b0"/><stop offset=".7" stop-color="#ececf1"/><stop offset="1" stop-color="#90949d"/></linearGradient>
+<linearGradient id="rim" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e6e7ea"/><stop offset="1" stop-color="#898993"/></linearGradient>
+<path id="L" d="M26 319 189 53Q200 36 222 33L294 21Q309 19 299 35L149 269Q128 306 167 302L620 244Q645 241 624 259L594 286Q581 299 555 302L64 362Q6 369 26 319ZM246 214 281 172Q292 157 316 152L618 98Q645 94 625 114L592 147Q575 166 550 170L256 223Q237 227 246 214Z"/>
+</defs>
+<use href="#L" transform="translate(0 4)" fill="#696973" stroke="#656571" stroke-width="4"/>
+<use href="#L" fill="url(#silver)" stroke="url(#rim)" stroke-width="4"/>
+</svg>

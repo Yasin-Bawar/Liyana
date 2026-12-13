@@ -1,0 +1,218 @@
+[
+ {
+  "id": 328,
+  "name": "Starlight L",
+  "power": "hybrid",
+  "min": 112800,
+  "max": 135800,
+  "img": "images/cars/328.png"
+ },
+ {
+  "id": 329,
+  "name": "Starlight 730",
+  "power": "hybrid",
+  "min": 73000,
+  "max": 117800,
+  "img": "images/cars/329.png"
+ },
+ {
+  "id": 326,
+  "name": "Bingo Pro",
+  "power": "electric",
+  "min": 56800,
+  "max": 76800,
+  "img": "images/cars/326.png"
+ },
+ {
+  "id": 321,
+  "name": "Hongguang MINIEV 5th Gen",
+  "power": "electric",
+  "min": 44800,
+  "max": 55800,
+  "img": "images/cars/321.png"
+ },
+ {
+  "id": 306,
+  "name": "Bingo S",
+  "power": "electric",
+  "min": 66800,
+  "max": 90800,
+  "img": "images/cars/306.png"
+ },
+ {
+  "id": 301,
+  "name": "2025 Starlight S",
+  "power": "electric",
+  "min": 109800,
+  "max": 139800,
+  "img": "images/cars/301.png"
+ },
+ {
+  "id": 304,
+  "name": "2025 Starlight S",
+  "power": "hybrid",
+  "min": 109800,
+  "max": 139800,
+  "img": "images/cars/304.png"
+ },
+ {
+  "id": 316,
+  "name": "Starlight 560",
+  "power": "hybrid",
+  "min": 62800,
+  "max": 98800,
+  "img": "images/cars/316.png"
+ },
+ {
+  "id": 286,
+  "name": "2025 Bingo",
+  "power": "electric",
+  "min": 56800,
+  "max": 84800,
+  "img": "images/cars/286.png"
+ },
+ {
+  "id": 273,
+  "name": "Hongguang MINIEV Four-Door",
+  "power": "electric",
+  "min": 44800,
+  "max": 50800,
+  "img": "images/cars/273.png"
+ },
+ {
+  "id": 305,
+  "name": "2025 Starlight",
+  "power": "hybrid",
+  "min": 92800,
+  "max": 125800,
+  "img": "images/cars/305.png"
+ },
+ {
+  "id": 289,
+  "name": "2025 Starlight",
+  "power": "electric",
+  "min": 92800,
+  "max": 125800,
+  "img": "images/cars/289.png"
+ },
+ {
+  "id": 4,
+  "name": "Bingo",
+  "power": "electric",
+  "min": 56800,
+  "max": 88800,
+  "img": "images/cars/4.png"
+ },
+ {
+  "id": 257,
+  "name": "Bingo Plus Five-Seater",
+  "power": "electric",
+  "min": 75800,
+  "max": 95800,
+  "img": "images/cars/257.png"
+ },
+ {
+  "id": 13,
+  "name": "Hongguang MINIEV 3rd Gen",
+  "power": "electric",
+  "min": 35800,
+  "max": 46800,
+  "img": "images/cars/13.png"
+ },
+ {
+  "id": 22,
+  "name": "Xingchi",
+  "power": "gasoline",
+  "min": 56800,
+  "max": 71800,
+  "img": "images/cars/22.png"
+ },
+ {
+  "id": 19,
+  "name": "Asta",
+  "power": "gasoline",
+  "min": 68800,
+  "max": 89800,
+  "img": "images/cars/19.png"
+ },
+ {
+  "id": 43,
+  "name": "Hongguang MINIEV Classic",
+  "power": "electric",
+  "min": 32800,
+  "max": 44800,
+  "img": "images/cars/43.png"
+ },
+ {
+  "id": 41,
+  "name": "Asta Hybrid",
+  "power": "hybrid",
+  "min": 99800,
+  "max": 113800,
+  "img": "images/cars/41.png"
+ },
+ {
+  "id": 52,
+  "name": "Jiachen",
+  "power": "gasoline",
+  "min": 68800,
+  "max": 91800,
+  "img": "images/cars/52.png"
+ },
+ {
+  "id": 50,
+  "name": "Hongguang MINIEV GAMEBOY",
+  "power": "electric",
+  "min": 55800,
+  "max": 73800,
+  "img": "images/cars/50.png"
+ },
+ {
+  "id": 35,
+  "name": "Nebula",
+  "power": "gasoline",
+  "min": 89800,
+  "max": 105800,
+  "img": "images/cars/35.png"
+ },
+ {
+  "id": 53,
+  "name": "Hongguang MINIEV Cabrio",
+  "power": "electric",
+  "min": 99900,
+  "max": 103900,
+  "img": "images/cars/53.png"
+ },
+ {
+  "id": 42,
+  "name": "Victory Hybrid Platinum",
+  "power": "hybrid",
+  "min": 129800,
+  "max": 149800,
+  "img": "images/cars/42.png"
+ },
+ {
+  "id": 51,
+  "name": "Air ev",
+  "power": "electric",
+  "min": 57800,
+  "max": 71800,
+  "img": "images/cars/51.png"
+ },
+ {
+  "id": 21,
+  "name": "Victory",
+  "power": "gasoline",
+  "min": 109800,
+  "max": 119800,
+  "img": "images/cars/21.png"
+ },
+ {
+  "id": 335,
+  "name": "Starlight 730 Changxing Edition",
+  "power": "electric",
+  "min": 149800,
+  "max": 155800,
+  "img": "images/cars/335.png"
+ }
+]
