@@ -9,7 +9,7 @@ if (!v) {
   main.innerHTML = `<div class="wrap empty"><h1>Vehicle not found</h1><p><a class="btn btn-primary" href="index.html">See all models</a></p></div>`;
 } else {
   document.title = `Liyana | ${v.name}`;
-  const desc = `${v.name} (Wuling Silver Badge, ${POWER[v.power].toLowerCase()}): ${priceRange(v)}. Photos, key figures and full specifications at Liyana.`;
+  const desc = `${v.name} (Liyana, ${POWER[v.power].toLowerCase()}): ${priceRange(v)}. Photos, key figures and full specifications at Liyana.`;
   document.querySelector('meta[name="description"]')?.setAttribute("content", desc);
   document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
   document.querySelector('meta[property="og:description"]')?.setAttribute("content", desc);
@@ -17,7 +17,7 @@ if (!v) {
     <section class="detail-hero">
       <div class="wrap detail-hero-inner">
         <div class="detail-copy">
-          <p class="eyebrow">Wuling Silver Badge · ${POWER[v.power]}</p>
+          <p class="eyebrow">Liyana · ${POWER[v.power]}</p>
           <h1>${esc(v.name)}</h1>
           <p class="detail-price">${priceRange(v)}</p>
           <p class="muted">Manufacturer guide price (China)</p>

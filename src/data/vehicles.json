@@ -25,7 +25,7 @@
  },
  {
   "id": 321,
-  "name": "Hongguang MINIEV 5th Gen",
+  "name": "Liyana MINIEV 5th Gen",
   "power": "electric",
   "min": 44800,
   "max": 55800,
@@ -73,7 +73,7 @@
  },
  {
   "id": 273,
-  "name": "Hongguang MINIEV Four-Door",
+  "name": "Liyana MINIEV Four-Door",
   "power": "electric",
   "min": 44800,
   "max": 50800,
@@ -113,7 +113,7 @@
  },
  {
   "id": 13,
-  "name": "Hongguang MINIEV 3rd Gen",
+  "name": "Liyana MINIEV 3rd Gen",
   "power": "electric",
   "min": 35800,
   "max": 46800,
@@ -137,7 +137,7 @@
  },
  {
   "id": 43,
-  "name": "Hongguang MINIEV Classic",
+  "name": "Liyana MINIEV Classic",
   "power": "electric",
   "min": 32800,
   "max": 44800,
@@ -161,7 +161,7 @@
  },
  {
   "id": 50,
-  "name": "Hongguang MINIEV GAMEBOY",
+  "name": "Liyana MINIEV GAMEBOY",
   "power": "electric",
   "min": 55800,
   "max": 73800,
@@ -177,7 +177,7 @@
  },
  {
   "id": 53,
-  "name": "Hongguang MINIEV Cabrio",
+  "name": "Liyana MINIEV Cabrio",
   "power": "electric",
   "min": 99900,
   "max": 103900,
