@@ -2,6 +2,15 @@ import { layout, vehicles, POWER, POWER_COPY, yuan, carUrl, driveUrl, esc, ARROW
 
 layout("home");
 
+// Live figures for the glass card in the hero.
+document.querySelector(".hero-facts").innerHTML = [
+  [vehicles.length, "Models"],
+  [Object.keys(POWER).filter((k) => vehicles.some((v) => v.power === k)).length, "Powertrains"],
+  [yuan(Math.min(...vehicles.map((v) => v.min))), "Starting price"],
+]
+  .map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`)
+  .join("");
+
 const main = document.querySelector("#models");
 const groups = Object.entries(POWER)
   .map(([key, label]) => ({ key, label, list: vehicles.filter((v) => v.power === key) }))

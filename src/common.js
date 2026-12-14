@@ -57,7 +57,7 @@ export function layout(active) {
   header.className = "site-header";
   header.innerHTML = `
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="Liyana home"><img src="Liyana.svg" alt="Liyana" width="170" height="34"></a>
+      <a class="brand" href="index.html" aria-label="Liyana home"><img class="logo-dark" src="Liyana.svg" alt="Liyana" width="170" height="34"><img class="logo-light" src="Liyana-light.svg" alt="" width="170" height="34"></a>
       <nav class="main-nav">${NAV.map(([href, label, key]) => `<a href="${href}"${key && key === active ? ' class="active"' : ""}>${label}</a>`).join("")}<a class="nav-drive" href="test-drive.html">Book a test drive</a></nav>
       <a class="btn btn-dark btn-sm header-cta${active === "drive" ? " active" : ""}" href="test-drive.html">Book a test drive</a>
       <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
