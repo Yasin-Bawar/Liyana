@@ -1,4 +1,4 @@
-import { layout, findVehicle, POWER, priceRange, driveUrl, yuan, esc } from "./common.js";
+import { layout, findVehicle, vehicles, POWER, priceRange, carUrl, driveUrl, yuan, esc, ARROW, ctaBand, revealOnScroll } from "./common.js";
 
 layout();
 
@@ -6,39 +6,83 @@ const main = document.querySelector("#car");
 const v = findVehicle(new URLSearchParams(location.search).get("id"));
 
 if (!v) {
-  main.innerHTML = `<div class="wrap empty"><h1>Vehicle not found</h1><p><a class="btn btn-primary" href="index.html">See all models</a></p></div>`;
+  main.innerHTML = `
+    <section class="car-hero car-hero-empty">
+      <div class="wrap">
+        <p class="eyebrow eyebrow-light">Not found</p>
+        <h1>We couldn't find that model.</h1>
+        <a class="btn btn-light btn-lg" href="index.html#models">See all models ${ARROW}</a>
+      </div>
+    </section>`;
 } else {
   document.title = `Liyana | ${v.name}`;
   const desc = `${v.name} (Liyana, ${POWER[v.power].toLowerCase()}): ${priceRange(v)}. Photos, key figures and full specifications at Liyana.`;
   document.querySelector('meta[name="description"]')?.setAttribute("content", desc);
   document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
   document.querySelector('meta[property="og:description"]')?.setAttribute("content", desc);
+  const similar = vehicles.filter((x) => x.power === v.power && x.id !== v.id && x.name !== v.name).slice(0, 3);
   main.innerHTML = `
-    <section class="detail-hero">
-      <div class="wrap detail-hero-inner">
-        <div class="detail-copy">
-          <p class="eyebrow">Liyana · ${POWER[v.power]}</p>
+    <section class="car-hero" id="overview">
+      <div class="wrap car-hero-grid">
+        <div class="car-copy">
+          <a class="back-link" href="index.html#${v.power}">← ${POWER[v.power]} models</a>
+          <p class="eyebrow eyebrow-light">Liyana · ${POWER[v.power]}</p>
           <h1>${esc(v.name)}</h1>
-          <p class="detail-price">${priceRange(v)}</p>
-          <p class="muted">Manufacturer guide price (China)</p>
-          <div class="detail-actions">
-            <a class="btn btn-primary" href="${driveUrl(v)}">Book a Test Drive</a>
-            <a class="btn" href="#specs">Specifications</a>
+          <p class="car-price"><span>From</span> ${yuan(v.min)}${v.max > v.min ? `<small> to ${yuan(v.max)}</small>` : ""}</p>
+          <p class="car-price-note">Manufacturer guide price (China)</p>
+          <div class="car-ctas">
+            <a class="btn btn-light btn-lg" href="${driveUrl(v)}">Book a test drive ${ARROW}</a>
+            <a class="btn btn-glass btn-lg" href="#specs">Specifications</a>
           </div>
         </div>
-        <img class="detail-car" src="${v.img}" alt="${esc(v.name)}" width="960" height="480">
+        <div class="car-stage"><img src="${v.img}" alt="${esc(v.name)}" width="960" height="480"></div>
       </div>
+      <div class="wrap"><div class="highlights" hidden></div></div>
     </section>
-    <section class="wrap highlights" hidden></section>
-    <div class="tabs"><div class="wrap"><a class="tab active" href="#specs">Specifications</a></div></div>
+    <nav class="subnav" aria-label="On this page">
+      <div class="wrap subnav-inner">
+        <strong class="subnav-name">${esc(v.name)}</strong>
+        <div class="subnav-links">
+          <a href="#overview">Overview</a>
+          <a href="#specs">Specifications</a>
+          ${similar.length ? `<a href="#similar">Similar models</a>` : ""}
+        </div>
+        <a class="btn btn-dark btn-sm" href="${driveUrl(v)}">Book a test drive</a>
+      </div>
+    </nav>
     <section class="wrap specs" id="specs">
       <div class="specs-head">
-        <h2>${esc(v.name)} Specifications</h2>
+        <div>
+          <p class="eyebrow">Specifications</p>
+          <h2>Compare every trim</h2>
+        </div>
         <label class="switch"><input type="checkbox" id="diff"><span></span>Show differences only</label>
       </div>
       <div class="table-scroll"><p class="muted">Loading specifications…</p></div>
       <p class="note"></p>
-    </section>`;
+    </section>
+    ${
+      similar.length
+        ? `<section class="wrap similar" id="similar">
+      <div class="range-head"><div><p class="eyebrow">More ${POWER[v.power].toLowerCase()} models</p><h2>You may also like</h2></div></div>
+      <div class="grid">${similar
+        .map(
+          (x, i) => `
+        <article class="card" data-reveal style="--d:${i * 70}ms">
+          <div class="card-media"><img src="${x.img}" alt="${esc(x.name)}" loading="lazy" width="960" height="480"></div>
+          <div class="card-body">
+            <div class="card-title"><h3><a class="stretch" href="${carUrl(x)}">${esc(x.name)}</a></h3><span class="tag tag-${x.power}">${POWER[x.power]}</span></div>
+            <p class="card-price"><span>From</span> ${yuan(x.min)}</p>
+            <div class="card-actions"><span class="link-arrow">View details ${ARROW}</span><a class="btn btn-outline btn-sm" href="${driveUrl(x)}">Test drive</a></div>
+          </div>
+        </article>`,
+        )
+        .join("")}</div>
+    </section>`
+        : ""
+    }
+    ${ctaBand(v)}`;
+  revealOnScroll(main);
   loadSpecs();
 }
 
@@ -107,6 +151,16 @@ function highlights(groups) {
   return out.slice(0, 5);
 }
 
+// Render a spec value with icons for standard / optional / not available.
+function specValue(x) {
+  const t = tidy(x);
+  if (!t || /^[-–—\/]$/.test(t)) return `<span class="no" aria-label="Not available">—</span>`;
+  if (/^[○O]$/.test(t)) return `<span class="opt">Optional</span>`;
+  return esc(t)
+    .replace(/●\s*/g, `<i class="yes" aria-label="Standard"></i>`)
+    .replace(/○\s*/g, `<span class="opt">Optional</span> `);
+}
+
 function formatPrice(value, label) {
   const n = parseFloat(String(value).replace(/[¥,]/g, ""));
   if (!Number.isFinite(n) || /[^\d.,¥\s]/.test(String(value))) return value;
@@ -135,7 +189,7 @@ async function loadSpecs() {
   const price = info.rows[1];
   const notes = [];
   const cols = trims.length;
-  const cell = (x) => `<td>${esc(tidy(x) || "–")}</td>`;
+  const cell = (x) => `<td>${specValue(x)}</td>`;
   let html = `<table class="spec-table" style="--cols:${cols}"><thead><tr><th>Trim</th>${trims.map((t) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>`;
   if (price) html += `<tr class="price-row"><td>Guide price</td>${price.values.map((p) => cell(formatPrice(p, price.name))).join("")}</tr>`;
   for (const g of rest) {
@@ -151,7 +205,7 @@ async function loadSpecs() {
   }
   box.innerHTML = html + "</tbody></table>";
   main.querySelector(".note").textContent =
-    (notes[0] && /standard/.test(notes[0]) ? notes[0] : "Key: ● standard, ○ optional, – not available.") +
+    "Key: ✓ standard, Optional = available at extra cost, — not available." +
     " Specifications are for reference only and may change without notice; the actual vehicle prevails.";
   main.querySelector("#diff").onchange = (e) => box.classList.toggle("diff-only", e.target.checked);
 }

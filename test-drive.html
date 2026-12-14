@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Liyana | Book a Test Drive</title>
     <meta name="description" content="Book a test drive of any Liyana model." />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0b0d10" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Liyana" />
     <meta property="og:title" content="Liyana | Book a Test Drive" />
@@ -15,23 +15,30 @@
   </head>
   <body>
     <main class="drive">
-      <div class="wrap drive-inner">
-        <form class="drive-form" novalidate>
-          <h1>Book a Test Drive</h1>
-          <label class="field"><span>Model</span><select name="model" required></select></label>
-          <label class="field"><span>Name</span><input name="name" autocomplete="name" placeholder="Enter your name" required></label>
-          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number" required></label>
-          <label class="field" id="city-field"><span>City</span></label>
-          <label class="agree"><input type="checkbox" name="agree" required> I agree that Liyana may use these details to contact me about this test drive.</label>
-          <p class="form-msg" role="alert"></p>
-          <button class="btn btn-primary btn-block" type="submit">Book Now</button>
-        </form>
-        <div class="drive-car">
-          <img alt="" width="960" height="480">
-          <p class="drive-name"></p>
-          <p class="drive-price"></p>
+      <section class="drive-stage">
+        <div class="drive-stage-inner">
+          <p class="eyebrow eyebrow-light">Test drive</p>
+          <h1>Book a test drive</h1>
+          <p class="drive-lead">Choose a model and leave your details, and a Liyana advisor will contact you to arrange your drive.</p>
+          <div class="drive-car">
+            <img alt="" width="960" height="480" />
+            <p class="drive-name"></p>
+            <p class="drive-price"></p>
+          </div>
         </div>
-      </div>
+      </section>
+      <section class="drive-panel">
+        <form class="drive-form" novalidate>
+          <h2>Your details</h2>
+          <label class="field"><span>Model</span><select name="model" required></select></label>
+          <label class="field"><span>Full name</span><input name="name" autocomplete="name" placeholder="Your name" required /></label>
+          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required /></label>
+          <label class="field" id="city-field"><span>City</span></label>
+          <label class="agree"><input type="checkbox" name="agree" required /><span>I agree that Liyana may use these details to contact me about this test drive.</span></label>
+          <p class="form-msg" role="alert"></p>
+          <button class="btn btn-dark btn-lg btn-block" type="submit">Request my test drive</button>
+        </form>
+      </section>
     </main>
   </body>
 </html>

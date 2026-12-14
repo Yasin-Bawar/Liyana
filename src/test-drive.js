@@ -25,7 +25,7 @@ cityField.insertAdjacentHTML(
   "beforeend",
   config.cities.length
     ? `<select name="city" required><option value="">Choose your city</option>${config.cities.map((c) => `<option>${esc(c)}</option>`).join("")}</select>`
-    : `<input name="city" autocomplete="address-level2" placeholder="Enter your city" required>`,
+    : `<input name="city" autocomplete="address-level2" placeholder="Your city" required>`,
 );
 
 function show(id) {
@@ -33,7 +33,9 @@ function show(id) {
   // No model chosen yet: show a car photo, but don't name a model the visitor hasn't picked.
   img.src = (v || vehicles[0]).img;
   img.alt = v ? v.name : "";
-  document.querySelector(".drive-name").textContent = v ? v.name : "Choose the model you'd like to drive";
+  const name = document.querySelector(".drive-name");
+  name.textContent = v ? v.name : "Choose the model you'd like to drive";
+  name.classList.toggle("is-empty", !v);
   document.querySelector(".drive-price").textContent = v ? priceRange(v) : "";
 }
 
