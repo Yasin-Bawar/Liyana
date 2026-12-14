@@ -29,11 +29,12 @@ cityField.insertAdjacentHTML(
 );
 
 function show(id) {
-  const v = findVehicle(id) || vehicles[0];
-  img.src = v.img;
-  img.alt = v.name;
-  document.querySelector(".drive-name").textContent = v.name;
-  document.querySelector(".drive-price").textContent = priceRange(v);
+  const v = findVehicle(id);
+  // No model chosen yet: show a car photo, but don't name a model the visitor hasn't picked.
+  img.src = (v || vehicles[0]).img;
+  img.alt = v ? v.name : "";
+  document.querySelector(".drive-name").textContent = v ? v.name : "Choose the model you'd like to drive";
+  document.querySelector(".drive-price").textContent = v ? priceRange(v) : "";
 }
 
 const initial = findVehicle(new URLSearchParams(location.search).get("id"));
